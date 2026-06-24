@@ -71,7 +71,7 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
 .mono{font-variant-numeric:tabular-nums}
 .s2{font-size:11px;color:var(--color-text-tertiary)}
 .tg{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:500}
-.hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:11.5px}
+.hm{width:100%;border-collapse:separate;border-spacing:4px;font-size:11.5px;table-layout:fixed}
 .hm th{font-size:10px;font-weight:500;color:var(--color-text-secondary);padding:3px 4px;text-align:center}
 .hm th:first-child,.hm td:first-child{text-align:left}
 .hcell{border-radius:7px;padding:9px 4px;text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
@@ -130,7 +130,7 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
     <div class="grid2">
       <div class="card">
         <div class="hd"><i class="ti ti-chart-bar"></i> Chi phí vận hành &amp; chi phí/km theo tháng</div>
-        <div class="legend"><span><span class="dot" style="background:#0C447C"></span>Nhiên liệu</span><span><span class="dot" style="background:#EF9F27"></span>Cầu đường</span><span><span class="dot" style="background:#8FBEEC"></span>Khác</span><span><span class="dot" style="background:#0C447C;height:3px;width:16px"></span>Chi phí/km</span></div>
+        <div class="legend"><span><span class="dot" style="background:#0C447C"></span>Nhiên liệu</span><span><span class="dot" style="background:#EF9F27"></span>Cầu đường</span><span><span class="dot" style="background:#8FBEEC"></span>Khác</span><span><span class="dot" style="background:#5B9BE0"></span>Bảo dưỡng &amp; sửa chữa</span><span><span class="dot" style="background:#0C447C;height:3px;width:16px"></span>Chi phí/km</span></div>
         <div style="position:relative;height:240px"><canvas id="ops_cost"></canvas></div>
       </div>
       <div class="card">
@@ -144,26 +144,26 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
       <div class="card">
         <div class="hd"><i class="ti ti-layout-grid"></i> Ma trận hiệu quả theo nhóm xe</div>
         <div style="overflow-x:auto"><table class="hm" id="ops_mtx"></table></div>
-        <div class="s2" style="margin-top:8px">Ô màu CP/km: xanh = thấp · cam = trung bình · đỏ = cao.</div>
+        <div class="s2" style="margin-top:8px">Xanh dương = quy mô (xe · chuyến · km, đậm hơn = lớn hơn) · CP/km &amp; Công suất: xanh lá = tốt, đỏ = cần cải thiện.</div>
       </div>
       <div class="card">
-        <div class="hd" style="justify-content:space-between"><span><i class="ti ti-alert-triangle"></i> Top phương tiện chi phí cao cần kiểm tra</span>
-          <div style="display:flex;gap:6px"><button class="tab topmode on" data-m="all">Chi phí/km</button><button class="tab topmode" data-m="ab">Bất thường</button></div></div>
-        <div style="position:relative;height:260px"><canvas id="ops_top"></canvas></div>
+        <div class="hd"><i class="ti ti-building-bridge"></i> Top công trình tốn chi phí xe nhất (xe dự án)</div>
+        <div class="legend"><span><span class="dot" style="background:#0C447C"></span>Nhiên liệu</span><span><span class="dot" style="background:#EF9F27"></span>Cầu đường</span><span><span class="dot" style="background:#8FBEEC"></span>Khác</span></div>
+        <div style="position:relative;height:260px"><canvas id="ops_proj"></canvas></div>
       </div>
     </div>
 
     <div class="grid2">
       <div class="card">
         <div class="hd"><i class="ti ti-chart-dots"></i> Mức tiêu hao nhiên liệu bất thường</div>
-        <div class="s2" style="margin:-2px 0 8px">Mỗi điểm = 1 ô tô · trục ngang: Km trong kỳ · trục dọc: lít/100km. Điểm đỏ = tiêu hao vượt ngưỡng chuẩn.</div>
+        <div class="s2" style="margin:-2px 0 8px">Mỗi điểm = 1 ô tô · trục ngang: Km trong kỳ · trục dọc: lít/100km. Điểm đỏ = tiêu hao vượt ngưỡng — gồm 30A-112.33 &amp; 51F-882.11 (cũng là xe chi phí/km cao ở biểu đồ Top).</div>
         <div class="legend"><span><span class="dot" style="background:#2E7CD6"></span>Vùng chuẩn</span><span><span class="dot" style="background:#E24B4A"></span>Hao xăng</span></div>
         <div style="position:relative;height:250px"><canvas id="ops_scatter"></canvas></div>
       </div>
       <div class="card">
-        <div class="hd"><i class="ti ti-building-bridge"></i> Top công trình tốn chi phí xe nhất (xe dự án)</div>
-        <div class="legend"><span><span class="dot" style="background:#0C447C"></span>Nhiên liệu</span><span><span class="dot" style="background:#EF9F27"></span>Cầu đường</span><span><span class="dot" style="background:#8FBEEC"></span>Khác</span></div>
-        <div style="position:relative;height:250px"><canvas id="ops_proj"></canvas></div>
+        <div class="hd" style="justify-content:space-between"><span><i class="ti ti-alert-triangle"></i> Top phương tiện chi phí cao cần kiểm tra</span>
+          <div style="display:flex;gap:6px"><button class="tab topmode on" data-m="all">Chi phí/km</button><button class="tab topmode" data-m="ab">Bất thường</button></div></div>
+        <div style="position:relative;height:250px"><canvas id="ops_top"></canvas></div>
       </div>
     </div>
 
@@ -213,7 +213,7 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
       </div>
       <div class="card">
         <div class="hd"><i class="ti ti-chart-pie"></i> Cơ cấu chi phí theo hạng mục</div>
-        <div style="display:flex;align-items:center;gap:14px;height:240px"><div style="position:relative;width:160px;height:160px;flex-shrink:0"><canvas id="mt_donut"></canvas></div><div id="mt_dlg" style="flex:1;font-size:12px"></div></div>
+        <div style="display:flex;align-items:center;gap:16px;height:240px"><div style="position:relative;width:175px;height:175px;flex-shrink:0"><canvas id="mt_donut"></canvas></div><div id="mt_dlg" style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;align-content:center;font-size:11.5px"></div></div>
       </div>
     </div>
 
@@ -244,14 +244,15 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
 
   /* ---------- DỮ LIỆU VẬN HÀNH ---------- */
   const fuel=[58,60,62,65,68,72], tolls=[18,18.5,19.5,20.5,21.5,22], others=[16,16.5,17,17.5,18,16.5];
+  const bdsc=[15,15.7,16.8,16.8,17.9,18.5];
   const km=[88000,89500,90500,92000,94000,95300];
   const trips=[404,409,413,417,420,421];
   const costPerKm=km.map((k,i)=>Math.round((fuel[i]+tolls[i]+others[i])*1e6/k));
 
   const groups=[
     {n:'Ô tô VP',xe:40,chuyen:180,km:40000,cpkm:1200,cs:94},
-    {n:'Xe máy VP',xe:15,chuyen:70,km:8000,cpkm:700,cs:86},
     {n:'Ô tô DA',xe:35,chuyen:150,km:42000,cpkm:1280,cs:90},
+    {n:'Xe máy VP',xe:15,chuyen:70,km:8000,cpkm:700,cs:86},
     {n:'Xe máy DA',xe:30,chuyen:21,km:5300,cpkm:600,cs:58}
   ];
   const topVeh=[
@@ -325,16 +326,20 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
   const dongK=v=>v===0?'0':nf(v)+' đ';
 
   /* ---------- RENDER BẢNG / HEATMAP ---------- */
-  const csColor=v=>v>=85?'#E1EFDD':v>=70?'#FBEBD5':'#FAD9D6';
-  const csText=v=>v>=85?'var(--color-text-success)':v>=70?'var(--color-text-warning)':'var(--color-text-danger)';
   function renderMtx(){
-    let h='<thead><tr><th>Nhóm xe</th><th>Số xe</th><th>Số chuyến</th><th>Tổng Km</th><th>CP/km</th><th>Công suất sử dụng</th></tr></thead><tbody>';
+    const maxXe=Math.max(...groups.map(g=>g.xe)),maxCh=Math.max(...groups.map(g=>g.chuyen)),maxKm=Math.max(...groups.map(g=>g.km));
+    const cpv=groups.map(g=>g.cpkm),cpMin=Math.min(...cpv),cpMax=Math.max(...cpv);
+    const blue=(v,mx)=>{const a=0.14+0.6*v/mx;return 'background:rgba(46,124,214,'+a.toFixed(2)+');color:'+(a>0.5?'#fff':'var(--color-text-primary)');};
+    const perf=g=>{const h=Math.round(Math.max(0,Math.min(1,g))*130);return 'background:hsl('+h+',60%,90%);color:hsl('+h+',55%,30%)';};
+    const cpGood=v=>1-(v-cpMin)/Math.max(1,cpMax-cpMin);
+    const csGood=v=>(v-50)/50;
+    let h='<thead><tr><th style="text-align:left;width:20%">Nhóm xe</th><th>Số xe</th><th>Số chuyến</th><th>Tổng Km</th><th>CP/km</th><th>Công suất sử dụng</th></tr></thead><tbody>';
     groups.forEach(g=>{h+='<tr><td style="font-weight:500">'+g.n+'</td>'+
-      '<td><div class="hcell" style="background:var(--color-background-secondary)">'+g.xe+'</div></td>'+
-      '<td><div class="hcell" style="background:var(--color-background-secondary)">'+nf(g.chuyen)+'</div></td>'+
-      '<td><div class="hcell" style="background:'+`rgba(46,124,214,${0.10+0.5*g.km/42000})`+';color:'+(g.km/42000>0.6?'#fff':'var(--color-text-primary)')+'">'+nf(g.km)+'</div></td>'+
-      '<td><div class="hcell" style="background:'+cpColor(g.cpkm)+';color:'+cpText(g.cpkm)+'">'+nf(g.cpkm)+'</div></td>'+
-      '<td><div class="hcell" style="background:'+csColor(g.cs)+';color:'+csText(g.cs)+'">'+g.cs+'%</div></td></tr>';});
+      '<td><div class="hcell" style="'+blue(g.xe,maxXe)+'">'+g.xe+'</div></td>'+
+      '<td><div class="hcell" style="'+blue(g.chuyen,maxCh)+'">'+nf(g.chuyen)+'</div></td>'+
+      '<td><div class="hcell" style="'+blue(g.km,maxKm)+'">'+nf(g.km)+'</div></td>'+
+      '<td><div class="hcell" style="'+perf(cpGood(g.cpkm))+'">'+nf(g.cpkm)+'</div></td>'+
+      '<td><div class="hcell" style="'+perf(csGood(g.cs))+'">'+g.cs+'%</div></td></tr>';});
     const tx=groups.reduce((s,g)=>s+g.xe,0),tc=groups.reduce((s,g)=>s+g.chuyen,0),tk=groups.reduce((s,g)=>s+g.km,0);
     const tcp=Math.round(groups.reduce((s,g)=>s+g.km*g.cpkm,0)/tk);
     const tcs=Math.round(groups.reduce((s,g)=>s+g.cs*g.xe,0)/tx);
@@ -416,7 +421,8 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
     new Chart($('ops_cost'),{data:{labels:MON,datasets:[
       {type:'bar',label:'Nhiên liệu',data:fuel,backgroundColor:NAVY,stack:'c',order:3},
       {type:'bar',label:'Cầu đường',data:tolls,backgroundColor:AM,stack:'c',order:3},
-      {type:'bar',label:'Khác',data:others,backgroundColor:LT,stack:'c',borderRadius:4,order:3},
+      {type:'bar',label:'Khác',data:others,backgroundColor:LT,stack:'c',order:3},
+      {type:'bar',label:'Bảo dưỡng & sửa chữa',data:bdsc,backgroundColor:SKY,stack:'c',borderRadius:4,order:3},
       {type:'line',label:'Chi phí/km',data:costPerKm,yAxisID:'y1',borderColor:NAVY,backgroundColor:NAVY,borderWidth:2,pointRadius:3,tension:.3,order:1}]},
       options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.dataset.yAxisID==='y1'?nf(c.parsed.y)+' đ/km':fM(c.parsed.y))}}},
         scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:grid},ticks:{callback:v=>v+'M'}},y1:{position:'right',beginAtZero:true,grid:{display:false},ticks:{callback:v=>nf(v)}}}}});
@@ -429,17 +435,28 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
 
     buildTop('all');
 
-    // scatter — mỗi điểm = 1 ô tô; x = Km trong kỳ, y = lít/100km
-    const prov=['30A','30G','30E','51F','51A','51H','29C','29B','29D','30K'];
-    let sd=101;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
-    const norm=[],hao=[];
-    for(let i=0;i<46;i++){
+    // scatter — mỗi điểm = 1 ô tô; xe nổi bật trùng với các bảng khác
+    const named=[
+      {bs:'30A-112.33',x:3400,y:17.2,ab:true},
+      {bs:'51F-882.11',x:2800,y:16.0,ab:true},
+      {bs:'29C-001.23',x:3900,y:13.4},
+      {bs:'30G-445.10',x:3100,y:11.6},
+      {bs:'51A-223.55',x:3400,y:12.1},
+      {bs:'30E-119.88',x:2600,y:10.4},
+      {bs:'51H-330.21',x:2500,y:11.0},
+      {bs:'29D-556.77',x:2300,y:10.0}
+    ];
+    const prov=['30A','30G','30E','51F','51A','51H','29C','29D'];
+    let sd=137;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+    const fleet=named.slice();
+    for(let i=0;i<18;i++){
       const x=Math.round(500+r()*3000);
-      const ab=(i%11===4)||(i%17===3);
-      const y=ab?+(15+r()*3.2).toFixed(1):+(8.5+r()*5).toFixed(1);
-      const bs=prov[Math.floor(r()*prov.length)]+'-'+(100+Math.floor(r()*899))+'.'+String(10+Math.floor(r()*89));
-      (ab?hao:norm).push({x:x,y:y,bs:bs});
+      const ab=(i===5||i===12);
+      const y=ab?+(15+r()*2.5).toFixed(1):+(8.5+r()*5).toFixed(1);
+      const bs=prov[Math.floor(r()*prov.length)]+'-'+(200+Math.floor(r()*700))+'.'+String(10+Math.floor(r()*89));
+      fleet.push({bs:bs,x:x,y:y,ab:ab});
     }
+    const norm=fleet.filter(f=>!f.ab),hao=fleet.filter(f=>f.ab);
     new Chart($('ops_scatter'),{type:'scatter',data:{datasets:[
       {label:'Vùng chuẩn',data:norm,backgroundColor:'rgba(46,124,214,.55)',pointRadius:4},
       {label:'Hao xăng',data:hao,backgroundColor:RD,pointRadius:6,pointStyle:'triangle'}]},
@@ -472,7 +489,7 @@ table.rk tr.tot td{border-top:1.5px solid var(--color-border-secondary);font-wei
     const tot=mtHM.reduce((s,h)=>s+h.v,0);
     new Chart($('mt_donut'),{type:'doughnut',data:{labels:mtHM.map(h=>h.n),datasets:[{data:mtHM.map(h=>h.v),backgroundColor:mtHM.map(h=>h.c),borderWidth:2,borderColor:'#fff'}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+m1(c.parsed)+'M ('+Math.round(c.parsed/tot*100)+'%)'}}}}});
-    $('mt_dlg').innerHTML=mtHM.map(h=>'<div style="display:flex;align-items:center;gap:6px;padding:3px 0"><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+h.c+'"></span><span>'+h.n+'</span><span class="mono" style="margin-left:auto;color:var(--color-text-secondary)">'+m1(h.v)+'M</span></div>').join('');
+    $('mt_dlg').innerHTML=mtHM.map(h=>'<div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+h.c+';flex-shrink:0"></span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+h.n+'</span><span class="mono" style="color:var(--color-text-secondary);white-space:nowrap">'+m1(h.v)+'M · '+Math.round(h.v/tot*100)+'%</span></div>').join('');
     renderMtTb('all');renderMtDue();
     mtBuilt=true;
   }
